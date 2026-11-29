@@ -372,11 +372,12 @@ dialog[open]::backdrop { animation: fadeIn .4s ease-out; }
 .dl-img {
   position: absolute; z-index: 4; right: 10px; top: 38%;
   width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
-  color: var(--silver); background: rgba(5,7,13,.6); border: 1px solid rgba(201,212,232,.3);
-  opacity: .6; transition: opacity .2s, color .2s, border-color .2s;
+  color: var(--gold-hi); background: rgba(5,7,13,.7); border: 1px solid var(--gold);
+  box-shadow: 0 0 10px rgba(216,178,92,.25);
+  opacity: .9; transition: opacity .2s, box-shadow .2s, transform .2s;
 }
 .dl-img svg { width: 15px; height: 15px; }
-.dl-img:hover, .dl-img:focus-visible { opacity: 1; color: var(--gold-hi); border-color: var(--gold); outline: none; }
+.dl-img:hover, .dl-img:focus-visible { opacity: 1; box-shadow: 0 0 16px rgba(243,220,154,.6); transform: scale(1.08); outline: none; }
 .card-div { width: 60%; height: 14px; justify-self: center; color: var(--gold); margin-top: 12px; }
 .card-div .cat { color: var(--c, var(--gold)); }
 .chapter {
