@@ -369,6 +369,14 @@ dialog[open]::backdrop { animation: fadeIn .4s ease-out; }
 .card-media .day, .card-media .meta { position: relative; z-index: 3; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
 .card-media .day { font-family: var(--f-cap); font-weight: 500; font-size: 2.8rem; line-height: .85; color: var(--gold-hi); }
 .card-media .meta { text-align: right; font-family: var(--f-cap); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--silver); }
+.dl-img {
+  position: absolute; z-index: 4; right: 10px; top: 38%;
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--silver); background: rgba(5,7,13,.6); border: 1px solid rgba(201,212,232,.3);
+  opacity: .6; transition: opacity .2s, color .2s, border-color .2s;
+}
+.dl-img svg { width: 15px; height: 15px; }
+.dl-img:hover, .dl-img:focus-visible { opacity: 1; color: var(--gold-hi); border-color: var(--gold); outline: none; }
 .card-div { width: 60%; height: 14px; justify-self: center; color: var(--gold); margin-top: 12px; }
 .card-div .cat { color: var(--c, var(--gold)); }
 .chapter {
@@ -791,7 +799,8 @@ function showCard(n, fancy) {
       <span>${g.grande ? "Estos no caben detrás de una puerta. Búscalos bajo el árbol." : "Regalo físico. Esta tarjeta te lo reserva: te lo doy en mano en cuanto llegue."}</span></div>`;
   }
   card.innerHTML = `
-    <div class="card-media"><img src="${imgOf(g)}" alt=""><span class="day">${n}</span><span class="meta">${dayLabel(n)}<br>${t.name}</span></div>
+    <div class="card-media"><img src="${imgOf(g)}" alt=""><span class="day">${n}</span><span class="meta">${dayLabel(n)}<br>${t.name}</span>
+      <a class="dl-img" href="${imgOf(g)}" download="cronicas-corte-de-la-noche-${String(n).padStart(2, "0")}.jpg" aria-label="Descargar la ilustración de esta noche" title="Descargar ilustración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg></a></div>
     <svg class="card-div" viewBox="0 0 120 14" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><path d="M2 7 H48"/><path d="M72 7 H118"/></g><path class="cat" fill="currentColor" d="M60 0 L61.4 5.6 L67 7 L61.4 8.4 L60 14 L58.6 8.4 L53 7 L58.6 5.6Z"/><circle cx="2" cy="7" r="1.5" fill="currentColor"/><circle cx="118" cy="7" r="1.5" fill="currentColor"/></svg>
     <div class="chapter">Crónicas de la Corte de la Noche · Noche ${n}</div>
     <p class="story">${STORY[n]}</p>
