@@ -332,6 +332,13 @@ dialog {
   border: 0; padding: 0; background: transparent; color: var(--silver); overflow: visible;
   width: min(450px, calc(100vw - 32px)); max-height: calc(100vh - 32px);
 }
+.dlg-x {
+  position: absolute; z-index: 5; top: 6px; right: 6px;
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  color: var(--gold-hi); background: rgba(5,7,13,.8); border: 1px solid var(--gold);
+}
+.dlg-x svg { width: 16px; height: 16px; }
+.dlg-x:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
 dialog::backdrop { background: rgba(3,5,10,.82); backdrop-filter: blur(4px); }
 dialog[open]::backdrop { animation: fadeIn .4s ease-out; }
 @keyframes fadeIn { from { opacity: 0; } }
@@ -437,6 +444,12 @@ dialog[open]::backdrop { animation: fadeIn .4s ease-out; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 @media (max-width: 640px) {
+  header { --hh: calc((100vw - 32px) * .553); padding-top: calc(var(--hh) - 26px); }
+  header .art { height: auto; bottom: auto; object-fit: contain; }
+  header::after {
+    background: linear-gradient(to bottom, transparent 0, transparent calc(var(--hh) * .5), rgba(7,10,18,.7) calc(var(--hh) * .8), var(--bg) calc(var(--hh) - 2px));
+  }
+  .intro-kicker, .chapter { letter-spacing: .16em; text-wrap: balance; }
   .board { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .inside .t { font-size: .7rem; -webkit-line-clamp: 2; }
   .flap .fl { display: none; }
@@ -531,6 +544,7 @@ dialog[open]::backdrop { animation: fadeIn .4s ease-out; }
 
 <canvas id="fx" aria-hidden="true"></canvas>
 <dialog id="dlg" aria-labelledby="cardTitle">
+  <button class="dlg-x" id="dlgX" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="card" id="card"></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -835,6 +849,7 @@ function showCard(n, fancy) {
   if (fancy) setTimeout(sfx.reveal, 250);
 }
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+$("#dlgX").addEventListener("click", () => dlg.close());
 
 
 function renderElf() {}
