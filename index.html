@@ -308,6 +308,16 @@ h1 {
 .intro-dl-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .intro-dl a { color: var(--gold-hi); font-size: 1rem; text-decoration: none; border-bottom: 1px solid var(--gold-dim); }
 .intro-dl a:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+.intro-sealed { display: none; justify-items: center; gap: 14px; }
+.intro.sealed .intro-sealed { display: grid; }
+.intro.sealed .intro-card > .intro-text, .intro.sealed .intro-start, .intro.sealed .intro-dl { display: none; }
+.seal { width: 112px; height: 112px; color: var(--gold); filter: drop-shadow(0 0 14px rgba(216,178,92,.35)); animation: sealGlow 3.2s ease-in-out infinite; }
+@keyframes sealGlow { 50% { filter: drop-shadow(0 0 26px rgba(243,220,154,.7)); } }
+.intro-count {
+  margin: 0; font-family: var(--f-cap); font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: var(--silver);
+  border: 1px solid var(--gold-dim); border-radius: 999px; padding: 7px 16px; font-variant-numeric: tabular-nums;
+}
+.intro-count b { color: var(--gold-hi); font-weight: 600; }
 .prologue-link {
   justify-self: center; background: none; border: 0; cursor: pointer; padding: 4px 8px;
   font-family: var(--f-cap); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold);
@@ -428,7 +438,7 @@ dialog[open]::backdrop { animation: fadeIn .4s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .flap, .toast { transition: none; }
   .door.shake .flap, .door.charging .flap, .door.ready .flap, .door.anim .flap, .door.anim .inside::after,
-  .card.pop, .card-media img, .card.pop .card-media::after, .stamp.fresh, .intro-card, .intro.leaving { animation: none; }
+  .card.pop, .card-media img, .card.pop .card-media::after, .stamp.fresh, .intro-card, .intro.leaving, .seal { animation: none; }
 }
 </style>
 </head>
@@ -448,6 +458,17 @@ dialog[open]::backdrop { animation: fadeIn .4s ease-out; }
     <p class="intro-kicker">Crónicas de la Corte de la Noche</p>
     <h2 class="intro-title">Prólogo</h2>
     <svg class="divider" aria-hidden="true"><use href="#flour"/></svg>
+    <div class="intro-sealed">
+      <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 4"/>
+        <path fill="currentColor" d="M66 30 a30 30 0 1 0 22 50 a24 24 0 1 1 -22 -50Z"/>
+        <use href="#s4" x="70" y="44" width="12" height="12"/>
+        <use href="#s4" x="80" y="62" width="7" height="7"/>
+      </svg>
+      <p class="intro-text">Este libro permanece sellado.<br>Sus páginas se abrirán la noche del primero de diciembre.</p>
+      <p class="intro-count" id="introCount"></p>
+    </div>
     <p class="intro-text">Cuentan que, cada invierno, las estrellas caen sobre Velaris. Este año, antes de que caigan, alguien ha escondido veinticinco puertas para una dama de la Corte de la Noche.</p>
     <p class="intro-text">A partir del primero de diciembre se abrirá una cada noche. Tras cada una aguarda un capítulo de la crónica… y algo que un pequeño dragón dorado ha guardado para ti.</p>
     <button class="btn primary intro-start" id="startBtn">Empieza tu aventura</button>
@@ -849,7 +870,29 @@ $("#startBtn").addEventListener("click", () => {
   setTimeout(done, 880);
 });
 $("#prologueBtn").addEventListener("click", showIntro);
-if (!store.get("adv-intro", false)) showIntro();
+
+const OPENING = new Date(YEAR, 11, 1);
+const isSealed = () => !elf && new Date() < OPENING;
+function updateSeal() {
+  if (!isSealed()) {
+    if (intro.classList.contains("sealed")) {
+      intro.classList.remove("sealed");
+      if (store.get("adv-intro", false)) { intro.hidden = true; document.body.style.overflow = ""; }
+    }
+    return;
+  }
+  intro.classList.add("sealed");
+  showIntro();
+  const ms = OPENING - new Date();
+  const d = Math.floor(ms / 86400000), h = Math.floor(ms / 3600000) % 24, m = Math.floor(ms / 60000) % 60;
+  const parts = d > 0
+    ? `<b>${d}</b> ${d === 1 ? "día" : "días"} y <b>${h}</b> ${h === 1 ? "hora" : "horas"}`
+    : `<b>${h}</b> ${h === 1 ? "hora" : "horas"} y <b>${m}</b> ${m === 1 ? "minuto" : "minutos"}`;
+  $("#introCount").innerHTML = `Faltan ${parts}`;
+  setTimeout(updateSeal, 30000);
+}
+updateSeal();
+if (!isSealed() && !store.get("adv-intro", false)) showIntro();
 
 renderSound();
 render();
